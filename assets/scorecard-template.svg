@@ -1,0 +1,98 @@
+<svg viewBox="0 0 680 436" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="scTitle scDesc" font-family="var(--font-sans, system-ui, sans-serif)">
+  <title id="scTitle">{{TICKER}} 情绪评分卡</title>
+  <desc id="scDesc">四个维度的分数标记在 -2 到 +2 的轨道上，加权总分为 {{TOTAL}}，落在 {{REGIME}}。</desc>
+
+  <defs>
+    <clipPath id="trackA"><rect x="200" y="209" width="400" height="18" rx="5"/></clipPath>
+    <clipPath id="trackB"><rect x="200" y="251" width="400" height="18" rx="5"/></clipPath>
+    <clipPath id="trackC"><rect x="200" y="293" width="400" height="18" rx="5"/></clipPath>
+    <clipPath id="trackD"><rect x="200" y="335" width="400" height="18" rx="5"/></clipPath>
+    <clipPath id="trackT"><rect x="200" y="0" width="400" height="18" rx="5"/></clipPath>
+  </defs>
+
+  <text x="40" y="48" font-size="17" font-weight="500" fill="var(--color-text-primary, #1c1e21)">{{TICKER}}</text>
+  <text x="40" y="68" font-size="12" fill="var(--color-text-secondary, #5f5e5a)">结构性套利分析 · 情绪评分卡</text>
+  <text x="640" y="48" font-size="12" text-anchor="end" fill="var(--color-text-tertiary, #888780)">{{AS_OF}}</text>
+  <text x="640" y="68" font-size="12" text-anchor="end" fill="var(--color-text-tertiary, #888780)">{{DATA_NOTE}}</text>
+
+  <line x1="40" y1="86" x2="640" y2="86" stroke="var(--color-border-tertiary, rgba(0,0,0,.15))" stroke-width="0.5"/>
+
+  <text x="40" y="112" font-size="12" fill="var(--color-text-secondary, #5f5e5a)">加权总分</text>
+  <text x="40" y="150" font-size="32" font-weight="500" fill="var(--color-text-primary, #1c1e21)">{{TOTAL}}</text>
+  <rect x="140" y="122" width="{{PILL_W}}" height="26" rx="13" fill="{{REGIME_TINT}}" fill-opacity="0.18" stroke="{{REGIME_COLOR}}" stroke-width="0.5"/>
+  <text x="{{PILL_X}}" y="139" font-size="12" text-anchor="middle" fill="{{REGIME_COLOR}}">{{REGIME}}</text>
+  <text x="40" y="176" font-size="12" fill="var(--color-text-tertiary, #888780)">{{REGIME_NOTE}}</text>
+
+  <line x1="40" y1="192" x2="640" y2="192" stroke="var(--color-border-tertiary, rgba(0,0,0,.15))" stroke-width="0.5"/>
+
+  <g clip-path="url(#trackA)">
+    <rect x="200" y="209" width="80" height="18" fill="#1D9E75" fill-opacity="0.28"/>
+    <rect x="280" y="209" width="80" height="18" fill="#378ADD" fill-opacity="0.16"/>
+    <rect x="360" y="209" width="80" height="18" fill="#888780" fill-opacity="0.14"/>
+    <rect x="440" y="209" width="80" height="18" fill="#BA7517" fill-opacity="0.20"/>
+    <rect x="520" y="209" width="80" height="18" fill="#E24B4A" fill-opacity="0.30"/>
+  </g>
+  <g clip-path="url(#trackB)">
+    <rect x="200" y="251" width="80" height="18" fill="#1D9E75" fill-opacity="0.28"/>
+    <rect x="280" y="251" width="80" height="18" fill="#378ADD" fill-opacity="0.16"/>
+    <rect x="360" y="251" width="80" height="18" fill="#888780" fill-opacity="0.14"/>
+    <rect x="440" y="251" width="80" height="18" fill="#BA7517" fill-opacity="0.20"/>
+    <rect x="520" y="251" width="80" height="18" fill="#E24B4A" fill-opacity="0.30"/>
+  </g>
+  <g clip-path="url(#trackC)">
+    <rect x="200" y="293" width="80" height="18" fill="#1D9E75" fill-opacity="0.28"/>
+    <rect x="280" y="293" width="80" height="18" fill="#378ADD" fill-opacity="0.16"/>
+    <rect x="360" y="293" width="80" height="18" fill="#888780" fill-opacity="0.14"/>
+    <rect x="440" y="293" width="80" height="18" fill="#BA7517" fill-opacity="0.20"/>
+    <rect x="520" y="293" width="80" height="18" fill="#E24B4A" fill-opacity="0.30"/>
+  </g>
+  <g clip-path="url(#trackD)">
+    <rect x="200" y="335" width="80" height="18" fill="#1D9E75" fill-opacity="0.28"/>
+    <rect x="280" y="335" width="80" height="18" fill="#378ADD" fill-opacity="0.16"/>
+    <rect x="360" y="335" width="80" height="18" fill="#888780" fill-opacity="0.14"/>
+    <rect x="440" y="335" width="80" height="18" fill="#BA7517" fill-opacity="0.20"/>
+    <rect x="520" y="335" width="80" height="18" fill="#E24B4A" fill-opacity="0.30"/>
+  </g>
+
+  <line x1="400" y1="204" x2="400" y2="350" stroke="var(--color-text-tertiary, #888780)" stroke-width="0.5" stroke-dasharray="2 3" opacity="0.5"/>
+
+  <circle cx="50" cy="218" r="11" fill="var(--color-background-tertiary, #f1efe8)"/>
+  <text x="50" y="222" font-size="12" text-anchor="middle" fill="var(--color-text-secondary, #5f5e5a)">A</text>
+  <text x="70" y="222" font-size="13" fill="var(--color-text-primary, #1c1e21)">{{A_NAME}}</text>
+  <text x="192" y="222" font-size="11" text-anchor="end" fill="var(--color-text-tertiary, #888780)">{{A_W}}</text>
+  <circle cx="{{A_X}}" cy="218" r="7" fill="var(--color-text-primary, #1c1e21)" stroke="var(--color-background-primary, #fff)" stroke-width="2"/>
+  <text x="640" y="222" font-size="12" text-anchor="end" font-weight="500" fill="var(--color-text-primary, #1c1e21)">{{A_S}}</text>
+
+  <circle cx="50" cy="260" r="11" fill="var(--color-background-tertiary, #f1efe8)"/>
+  <text x="50" y="264" font-size="12" text-anchor="middle" fill="var(--color-text-secondary, #5f5e5a)">B</text>
+  <text x="70" y="264" font-size="13" fill="var(--color-text-primary, #1c1e21)">{{B_NAME}}</text>
+  <text x="192" y="264" font-size="11" text-anchor="end" fill="var(--color-text-tertiary, #888780)">{{B_W}}</text>
+  <circle cx="{{B_X}}" cy="260" r="7" fill="var(--color-text-primary, #1c1e21)" stroke="var(--color-background-primary, #fff)" stroke-width="2"/>
+  <text x="640" y="264" font-size="12" text-anchor="end" font-weight="500" fill="var(--color-text-primary, #1c1e21)">{{B_S}}</text>
+
+  <circle cx="50" cy="302" r="11" fill="var(--color-background-tertiary, #f1efe8)"/>
+  <text x="50" y="306" font-size="12" text-anchor="middle" fill="var(--color-text-secondary, #5f5e5a)">C</text>
+  <text x="70" y="306" font-size="13" fill="var(--color-text-primary, #1c1e21)">{{C_NAME}}</text>
+  <text x="192" y="306" font-size="11" text-anchor="end" fill="var(--color-text-tertiary, #888780)">{{C_W}}</text>
+  <circle cx="{{C_X}}" cy="302" r="7" fill="var(--color-text-primary, #1c1e21)" stroke="var(--color-background-primary, #fff)" stroke-width="2"/>
+  <text x="640" y="306" font-size="12" text-anchor="end" font-weight="500" fill="var(--color-text-primary, #1c1e21)">{{C_S}}</text>
+
+  <circle cx="50" cy="344" r="11" fill="var(--color-background-tertiary, #f1efe8)"/>
+  <text x="50" y="348" font-size="12" text-anchor="middle" fill="var(--color-text-secondary, #5f5e5a)">D</text>
+  <text x="70" y="348" font-size="13" fill="var(--color-text-primary, #1c1e21)">{{D_NAME}}</text>
+  <text x="192" y="348" font-size="11" text-anchor="end" fill="var(--color-text-tertiary, #888780)">{{D_W}}</text>
+  <circle cx="{{D_X}}" cy="344" r="7" fill="var(--color-text-primary, #1c1e21)" stroke="var(--color-background-primary, #fff)" stroke-width="2"/>
+  <text x="640" y="348" font-size="12" text-anchor="end" font-weight="500" fill="var(--color-text-primary, #1c1e21)">{{D_S}}</text>
+
+  <text x="200" y="376" font-size="11" text-anchor="middle" fill="var(--color-text-tertiary, #888780)">-2</text>
+  <text x="300" y="376" font-size="11" text-anchor="middle" fill="var(--color-text-tertiary, #888780)">-1</text>
+  <text x="400" y="376" font-size="11" text-anchor="middle" fill="var(--color-text-tertiary, #888780)">0</text>
+  <text x="500" y="376" font-size="11" text-anchor="middle" fill="var(--color-text-tertiary, #888780)">+1</text>
+  <text x="600" y="376" font-size="11" text-anchor="middle" fill="var(--color-text-tertiary, #888780)">+2</text>
+
+  <text x="240" y="396" font-size="11" text-anchor="middle" fill="var(--color-text-tertiary, #888780)">极端出清</text>
+  <text x="320" y="396" font-size="11" text-anchor="middle" fill="var(--color-text-tertiary, #888780)">偏冷观察</text>
+  <text x="400" y="396" font-size="11" text-anchor="middle" fill="var(--color-text-tertiary, #888780)">中性噪音</text>
+  <text x="480" y="396" font-size="11" text-anchor="middle" fill="var(--color-text-tertiary, #888780)">偏热警戒</text>
+  <text x="560" y="396" font-size="11" text-anchor="middle" fill="var(--color-text-tertiary, #888780)">极端拥挤</text>
+</svg>
