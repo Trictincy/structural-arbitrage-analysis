@@ -23,16 +23,40 @@
 | `[0.4, 1.2)` | 偏热警戒区 —— 叙事升温，注意拥挤 |
 | `[1.2, 2]` | 极端拥挤区 —— 高赔率减仓／对冲窗口 |
 
+## 二维定位矩阵
+
+总分回答「**能不能做**」，矩阵回答「**该用什么工具做**」。两者并列，不合并成一个数字。
+
+横轴 E＝现货预期出清度，纵轴 P＝期权定价出清度，四格对应四种工具选择：
+
+| 位置 | 语义 | 工具 |
+|---|---|---|
+| 左上 | 一致乐观 + 保险贵 | 减仓 / 买保险 |
+| 右上 | 一致悲观 + 保险贵 | 等 IV 回落再买 |
+| **左下** | 一致乐观 + 保险便宜 | **买凸性，不买股票** |
+| 右下 | 一致悲观 + 保险便宜 | 买股票 |
+
+一只股票可以同时「极端出清」（总分 −1.25）和「必须买凸性不能买股票」（左下格），两者不矛盾——这正是拆分两个轴的理由。
+
+E 与 P 各由三到四个子项合成，权重与阈值写在 `scripts/quadrant.py` 顶部常量里，校准记录见 `references/scoring-rubric.md`。
+
+两条已知局限写在代码注释里，用之前务必读：
+
+- **P 轴无法回溯**。公开源没有历史 IV 序列，所以矩阵只能对当下定位，不能做历史回测校准。
+- **轨迹是部分轨迹**。只有 E1/E2/E4 随时间重算，E3 与 P 冻结在当前值，图上是一条横线时不要误读成「没有变化」。
+
 ## 目录结构
 
 ```
 SKILL.md                       主流程（Step 0 ~ Step 4）
 scripts/sentiment_math.py      技术面指标 + 加权打分（stdlib only）
 scripts/option_iv.py           期权链抓取 + BS 反解 IV + skew/wall/max pain
+scripts/quadrant.py            二维定位：E/P 合成、轨迹、SVG 渲染
 references/scoring-rubric.md   打分锚点表 + 极端出清四要件 + 历史校准样本
 references/data-sources.md     各数据源实测状态与降级方案
 references/output-template.md  精简输出骨架与 SVG 占位符
 assets/scorecard-template.svg  四维轨道评分卡模板
+assets/quadrant-template.svg   二维定位矩阵模板
 ```
 
 ## 依赖
@@ -56,6 +80,12 @@ python3 scripts/sentiment_math.py score --a -1.5 --b -1.0 --c -1.0 --d -1.5
 
 # 期权 IV / skew / 持仓墙
 python3 scripts/option_iv.py UMAC --hv20 148.1 --hv60 112.6
+
+# 二维定位（E/P 合成 + 轨迹 + 出图）
+python3 scripts/quadrant.py calc --bars bars.csv --symbol UMAC \
+  --buy-ratio 1.0 --tp-premium 1.56 \
+  --iv30 95 --skew -9.5 --iv-front 117.8 --iv-back 89.3 \
+  --trace 14 --svg quadrant.svg
 ```
 
 ## 数据源现状

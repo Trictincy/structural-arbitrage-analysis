@@ -1,0 +1,37 @@
+<svg viewBox="0 0 680 412" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="qt qd" font-family="var(--font-sans, system-ui, sans-serif)">
+  <title id="qt">二维定位矩阵</title>
+  <desc id="qd">横轴是现货预期出清度，纵轴是期权定价出清度。标记点显示标的当前所处区域。</desc>
+
+  <text x="340" y="26" font-size="14" font-weight="500" text-anchor="middle" fill="var(--color-text-primary, #1c1e21)">二维定位矩阵：{{SYMBOL}} @ {{DATE}}</text>
+  <text x="340" y="46" font-size="11" text-anchor="middle" fill="var(--color-text-tertiary, #888780)">纵轴＝期权定价：上为保险贵（未出清），下为保险便宜（已出清）</text>
+
+  <rect x="60" y="58" width="290" height="148" fill="#BA7517" fill-opacity="0.10"/>
+  <rect x="350" y="58" width="290" height="148" fill="#BA7517" fill-opacity="0.10"/>
+  <rect x="60" y="206" width="290" height="148" fill="#1D9E75" fill-opacity="0.12"/>
+  <rect x="350" y="206" width="290" height="148" fill="#1D9E75" fill-opacity="0.12"/>
+  {{HIGHLIGHT}}
+  <line x1="350" y1="58" x2="350" y2="354" stroke="var(--color-border-secondary, rgba(0,0,0,.3))" stroke-width="0.5"/>
+  <line x1="60" y1="206" x2="640" y2="206" stroke="var(--color-border-secondary, rgba(0,0,0,.3))" stroke-width="0.5"/>
+
+  <text x="205" y="112" font-size="12.5" font-weight="500" text-anchor="middle" fill="var(--color-text-primary, #1c1e21)">一致乐观 ＋ 保险贵</text>
+  <text x="205" y="130" font-size="11" text-anchor="middle" fill="var(--color-text-secondary, #5f5e5a)">拥挤顶部：减仓或买保险</text>
+
+  <text x="495" y="112" font-size="12.5" font-weight="500" text-anchor="middle" fill="var(--color-text-primary, #1c1e21)">一致悲观 ＋ 保险贵</text>
+  <text x="495" y="130" font-size="11" text-anchor="middle" fill="var(--color-text-secondary, #5f5e5a)">恐慌高峰：等 IV 回落再买</text>
+
+  <text x="205" y="256" font-size="12.5" font-weight="500" text-anchor="middle" fill="var(--color-text-primary, #1c1e21)">一致乐观 ＋ 保险便宜</text>
+  <text x="205" y="274" font-size="11" text-anchor="middle" fill="var(--color-text-secondary, #5f5e5a)">买凸性，不买股票</text>
+
+  <text x="495" y="256" font-size="12.5" font-weight="500" text-anchor="middle" fill="var(--color-text-primary, #1c1e21)">一致悲观 ＋ 保险便宜</text>
+  <text x="495" y="274" font-size="11" text-anchor="middle" fill="var(--color-text-secondary, #5f5e5a)">教科书底部：买股票</text>
+
+  {{TRACE_PATH}}
+  {{TRACE_DOTS}}
+  {{MARKER}}
+
+  <text x="80" y="370" font-size="11" text-anchor="start" fill="var(--color-text-tertiary, #888780)">现货：自信（未出清）</text>
+  <text x="620" y="370" font-size="11" text-anchor="end" fill="var(--color-text-tertiary, #888780)">绝望（已出清）</text>
+  <line x1="80" y1="377" x2="620" y2="377" stroke="var(--color-border-tertiary, rgba(0,0,0,.15))" stroke-width="0.5"/>
+
+  <text x="340" y="398" font-size="11" text-anchor="middle" fill="var(--color-text-secondary, #5f5e5a)">E {{E_VALUE}}　P {{P_VALUE}}　覆盖 {{COVERAGE}}　·　{{ACTION}}</text>
+</svg>
